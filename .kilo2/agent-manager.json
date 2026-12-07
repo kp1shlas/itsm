@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "worktrees": {},
+  "sessions": {},
+  "tabOrder": {
+    "local": [
+      "pending:d80354fb-6df6-48ad-80fb-7a92a27cf8ca"
+    ]
+  },
+  "sessionsCollapsed": true,
+  "activeTarget": {
+    "projectId": "prj-042039a36800",
+    "kind": "local"
+  }
+}

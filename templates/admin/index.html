@@ -1,0 +1,99 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block title %}Обзор | ITAM{% endblock %}
+
+{% block content %}
+<div class="itam-dash">
+  <div class="itam-dash-head">
+    <h1>Обзор</h1>
+    <p class="itam-muted">Сводка по активам, доступам и безопасности</p>
+  </div>
+
+  {% if dashboard.warnings %}
+    <div class="itam-warnings">
+      {% for warning in dashboard.warnings %}
+        <div class="itam-warning">{{ warning }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="itam-cards">
+    <div class="itam-card">
+      <div class="itam-card-label">Оборудование в эксплуатации</div>
+      <div class="itam-card-value">{{ dashboard.equipment.in_use|default:"0" }}</div>
+      <a class="itam-card-link" href="/admin/inventory/equipment/?status__exact=in_use">Открыть →</a>
+    </div>
+    <div class="itam-card">
+      <div class="itam-card-label">Серверы</div>
+      <div class="itam-card-value">{{ dashboard.servers }}</div>
+      <a class="itam-card-link" href="/admin/infrastructure/server/">Открыть →</a>
+    </div>
+    <div class="itam-card">
+      <div class="itam-card-label">Виртуальные машины</div>
+      <div class="itam-card-value">{{ dashboard.vms }}</div>
+      <a class="itam-card-link" href="/admin/infrastructure/virtualmachine/">Открыть →</a>
+    </div>
+    <div class="itam-card">
+      <div class="itam-card-label">Учётные данные</div>
+      <div class="itam-card-value">{{ dashboard.credentials.active|default:"0" }}</div>
+      <a class="itam-card-link" href="/admin/vault/credential/">Открыть →</a>
+    </div>
+    <div class="itam-card">
+      <div class="itam-card-label">Подсети</div>
+      <div class="itam-card-value">{{ dashboard.subnets }}</div>
+      <a class="itam-card-link" href="/admin/catalog/subnet/">Открыть →</a>
+    </div>
+  </div>
+
+  <div class="itam-grid2">
+    <section class="itam-panel">
+      <h2>Оборудование по статусам</h2>
+      <table class="itam-table">
+        <thead><tr><th>Статус</th><th>Количество</th></tr></thead>
+        <tbody>
+          <tr><td>В эксплуатации</td><td>{{ dashboard.equipment.in_use|default:"0" }}</td></tr>
+          <tr><td>На складе</td><td>{{ dashboard.equipment.storage|default:"0" }}</td></tr>
+          <tr><td>В ремонте</td><td>{{ dashboard.equipment.repair|default:"0" }}</td></tr>
+          <tr><td>Списано</td><td>{{ dashboard.equipment.decommissioned|default:"0" }}</td></tr>
+          <tr><td>Утеряно</td><td>{{ dashboard.equipment.lost|default:"0" }}</td></tr>
+        </tbody>
+      </table>
+      <a class="itam-card-link" href="/admin/inventory/equipment/">Все записи →</a>
+    </section>
+
+    <section class="itam-panel">
+      <h2>Последние события журнала</h2>
+      {% if dashboard.recent_audit %}
+        <table class="itam-table">
+          <thead><tr><th>Время</th><th>Действие</th><th>Объект</th></tr></thead>
+          <tbody>
+            {% for event in dashboard.recent_audit %}
+              <tr>
+                <td>{{ event.created_at|date:"d.m H:i" }}</td>
+                <td>{{ event.get_action_display }}</td>
+                <td>{{ event.target_repr|default:"—"|truncatechars:40 }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="itam-muted">Событий пока нет.</p>
+      {% endif %}
+      <a class="itam-card-link" href="/admin/auditlog/auditlog/">Весь журнал →</a>
+    </section>
+  </div>
+
+  <div class="itam-quick">
+    <h2>Быстрые действия</h2>
+    <div class="itam-quick-links">
+      <a href="/admin/inventory/equipment/add/">+ Оборудование</a>
+      <a href="/admin/infrastructure/server/add/">+ Сервер</a>
+      <a href="/admin/infrastructure/virtualmachine/add/">+ Виртуальная машина</a>
+      <a href="/admin/vault/credential/add/">+ Учётная запись</a>
+      <a href="/admin/accounts/user/add/">+ Пользователь</a>
+      <a href="/admin/core/allowednetwork/">IP-доступ</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

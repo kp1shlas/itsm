@@ -1,0 +1,1653 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru-ru" dir="ltr"  x-data="theme()" x-bind="themeBindings" x-cloak>
+    <head>
+        <title> Импорт | ITAM</title>
+
+        <link href="/static/unfold/fonts/inter/styles.css" rel="stylesheet">
+        <link href="/static/unfold/fonts/material-symbols/styles.css" rel="stylesheet">
+
+        
+            <link href="css/admin.css" rel="stylesheet">
+        
+
+        
+
+        <link href="/static/unfold/css/styles.css" rel="stylesheet">
+
+        <script src="/static/unfold/js/alpine/alpine.anchor.js" defer></script>
+        <script src="/static/unfold/js/alpine/alpine.sort.js" defer></script>
+        <script src="/static/unfold/js/alpine/alpine.focus.js" defer></script>
+        <script src="/static/unfold/js/alpine/alpine.resize.js" defer></script>
+        <script src="/static/unfold/js/alpine/alpine.js" defer></script>
+        <script src="/static/unfold/js/htmx/htmx.js"></script>
+        <script src="/static/unfold/js/chart/chart.js"></script>
+
+        
+
+        
+    
+
+    <link rel="stylesheet" type="text/css" href="/static/import_export/import.css" />
+
+
+        
+    
+
+    <script type="text/javascript" src="/admin/jsi18n/"></script>
+
+    
+        
+    
+
+
+        <script src="/static/unfold/js/app.js"></script>
+
+        
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+
+        
+            <meta name="robots" content="NONE,NOARCHIVE">
+        
+    </head>
+
+    <body class="antialiased bg-base-50 font-sans text-font-default-light text-sm dark:bg-base-900 dark:text-font-default-dark 
+     inventory-equipment change-form
+" data-admin-utc-offset="10800" x-data="{ activeTab: 'general', }" x-init="activeTab = getCurrentTab() || 'general';">
+        
+            <style id="unfold-theme-colors">
+                :root {
+                    
+
+                    
+                        
+                            --color-base-50: oklch(98.5% .002 247.839);
+                        
+                            --color-base-100: oklch(96.7% .003 264.542);
+                        
+                            --color-base-200: oklch(92.8% .006 264.531);
+                        
+                            --color-base-300: oklch(87.2% .01 258.338);
+                        
+                            --color-base-400: oklch(70.7% .022 261.325);
+                        
+                            --color-base-500: oklch(55.1% .027 264.364);
+                        
+                            --color-base-600: oklch(44.6% .03 256.802);
+                        
+                            --color-base-700: oklch(37.3% .034 259.733);
+                        
+                            --color-base-800: oklch(27.8% .033 256.848);
+                        
+                            --color-base-900: oklch(21% .034 264.665);
+                        
+                            --color-base-950: oklch(13% .028 261.692);
+                        
+                    
+                        
+                            --color-primary-50: rgb(238, 242, 255);
+                        
+                            --color-primary-100: rgb(224, 231, 255);
+                        
+                            --color-primary-200: rgb(199, 210, 254);
+                        
+                            --color-primary-300: rgb(165, 180, 252);
+                        
+                            --color-primary-400: rgb(129, 140, 248);
+                        
+                            --color-primary-500: rgb(99, 102, 241);
+                        
+                            --color-primary-600: rgb(79, 70, 229);
+                        
+                            --color-primary-700: rgb(67, 56, 202);
+                        
+                            --color-primary-800: rgb(55, 48, 163);
+                        
+                            --color-primary-900: rgb(49, 46, 129);
+                        
+                            --color-primary-950: rgb(30, 27, 75);
+                        
+                    
+                        
+                            --color-font-subtle-light: var(--color-base-500);
+                        
+                            --color-font-subtle-dark: var(--color-base-400);
+                        
+                            --color-font-default-light: var(--color-base-600);
+                        
+                            --color-font-default-dark: var(--color-base-300);
+                        
+                            --color-font-important-light: var(--color-base-900);
+                        
+                            --color-font-important-dark: var(--color-base-100);
+                        
+                    
+                }
+            </style>
+        
+
+        
+    <div id="page" class="flex max-w-full min-h-screen ">
+        
+            
+                
+
+<div class="relative z-60" x-bind:class="{'select-none': resizing}" x-on:mousemove.window="if (resizing) { sidebarWidth = Math.min(max, Math.max(min, getComputedStyle($el).direction === 'rtl' ? document.getElementById('nav-sidebar').getBoundingClientRect().right - $event.clientX : $event.clientX)); localStorage.setItem('sidebarWidth', sidebarWidth); }" x-on:mouseup.window="resizing = false" x-data="{ min: 220, max: 360, resizing: false }">
+    <div class="fixed xl:relative " x-show="sidebarOpen" x-bind:style="`width: ${sidebarWidth}px`">
+        <div class="bg-base-50 relative z-30 dark:bg-base-900">
+            <div id="nav-sidebar" class="bg-base-50 border-e border-base-200 bottom-0 fixed max-h-screen top-0  dark:border-base-800 dark:bg-base-900 " x-bind:style="`width: ${sidebarWidth}px`">
+                
+                    
+
+<nav id="nav-sidebar-inner" class="bg-base-50 flex flex-col min-h-screen dark:text-font-default-dark dark:bg-base-950/20 ">
+    
+
+<div class="border-b border-base-200 flex gap-3 items-center h-[65px] mb-4 dark:border-base-800 px-3 ">
+    <div class="bg-transparent flex font-semibold gap-3 grow min-w-0 h-[64px] items-center px-3 "
+         
+    >
+        
+            
+
+
+    <a href="/admin/" class="bg-primary-600 flex h-[38px] items-center justify-center rounded-default shrink-0 text-white text-xs w-[38px]">
+    <span class="material-symbols-outlined md-18">dns</span>
+    </a>
+
+
+<div class="flex flex-col grow justify-center min-w-0">
+    <div class="text-important tracking-tight *:truncate xl:text-sm">
+        
+    <div id="site-name" class="flex items-center">
+    
+        <a href="/admin/">
+            Учёт ИТ-активов
+        </a>
+    
+
+    
+</div>
+
+
+    </div>
+
+    
+        <div class="font-normal text-subtle text-xs truncate">
+            Оборудование · Серверы · Учётные данные
+        </div>
+    
+</div>
+
+        
+
+        
+    </div>
+
+    <span class="material-symbols-outlined block cursor-pointer h-[18px] xl:hidden! hover:text-base-700 dark:hover:text-base-200" x-on:click="sidebarToggle()">
+        close
+    </span>
+
+    
+
+
+
+</div>
+
+
+    
+
+
+    <div class="mb-2.5 mx-3 relative" x-on:click="$dispatch('opencommand')">
+        <div class="bg-white border border-base-200 cursor-pointer flex flex-row items-center px-3 rounded-default relative shadow-xs w-full focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-primary-600 dark:bg-base-900 dark:border-base-700">
+            <span class="material-symbols-outlined md-18 text-base-400">manage_search</span>
+
+            <div class="grow font-medium min-w-0 overflow-hidden p-2 text-font-subtle-light truncate focus:outline-hidden dark:bg-base-900 dark:text-font-subtle-dark">
+                Search apps and models...
+            </div>
+
+            
+                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_control_key
+        </span>
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            k
+        </span>
+    
+</kbd>
+
+            
+        </div>
+    </div>
+
+
+
+    
+        
+
+
+    <div id="nav-sidebar-apps" class="h-0 grow overflow-auto scrollbar-default-hover">
+        
+            
+                
+
+                <div class="hidden mb-1.5 has-[ol]:has-[li]:block" >
+                    
+
+                    
+                        <h2 class="font-semibold flex flex-row group items-center mb-1 mx-3 py-1.5 px-3 select-none text-font-important-light text-sm dark:text-font-important-dark " >
+                            Оборудование
+
+                            
+
+
+
+
+                            
+                        </h2>
+                    
+
+                    <ol class="flex flex-col px-6" >
+                        
+                            
+                                <li >
+                                    <a href="/admin/inventory/equipment/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 bg-base-100 font-semibold text-primary-600 dark:bg-white/[.06] dark:text-primary-500 active" >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                inventory_2
+                                            </span>
+                                        
+
+                                        <span>Оборудование</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/inventory/equipment/add/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                add
+                                            </span>
+                                        
+
+                                        <span>Добавить</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                    </ol>
+                </div>
+            
+        
+            
+                
+
+                <div class="hidden mb-1.5 has-[ol]:has-[li]:block" >
+                    
+
+                    
+                        <h2 class="font-semibold flex flex-row group items-center mb-1 mx-3 py-1.5 px-3 select-none text-font-important-light text-sm dark:text-font-important-dark " >
+                            Серверы
+
+                            
+
+
+
+
+                            
+                        </h2>
+                    
+
+                    <ol class="flex flex-col px-6" >
+                        
+                            
+                                <li >
+                                    <a href="/admin/infrastructure/server/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                dns
+                                            </span>
+                                        
+
+                                        <span>Серверы</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/infrastructure/virtualmachine/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                memory
+                                            </span>
+                                        
+
+                                        <span>Виртуальные машины</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/infrastructure/ipaddress/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                lan
+                                            </span>
+                                        
+
+                                        <span>IP-адреса</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/infrastructure/server/add/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                add
+                                            </span>
+                                        
+
+                                        <span>Добавить сервер</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                    </ol>
+                </div>
+            
+        
+            
+                
+
+                <div class="hidden mb-1.5 has-[ol]:has-[li]:block" >
+                    
+
+                    
+                        <h2 class="font-semibold flex flex-row group items-center mb-1 mx-3 py-1.5 px-3 select-none text-font-important-light text-sm dark:text-font-important-dark " >
+                            Учётные данные
+
+                            
+
+
+
+
+                            
+                        </h2>
+                    
+
+                    <ol class="flex flex-col px-6" >
+                        
+                            
+                                <li >
+                                    <a href="/admin/vault/credential/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                key
+                                            </span>
+                                        
+
+                                        <span>Учётные данные</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/vault/credentialgroup/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                folder
+                                            </span>
+                                        
+
+                                        <span>Группы</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/vault/credential/add/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                add
+                                            </span>
+                                        
+
+                                        <span>Добавить</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                    </ol>
+                </div>
+            
+        
+            
+                
+
+                <div class="hidden mb-1.5 has-[ol]:has-[li]:block" >
+                    
+
+                    
+                        <h2 class="font-semibold flex flex-row group items-center mb-1 mx-3 py-1.5 px-3 select-none text-font-important-light text-sm dark:text-font-important-dark " >
+                            Справочники
+
+                            
+
+
+
+
+                            
+                        </h2>
+                    
+
+                    <ol class="flex flex-col px-6" >
+                        
+                            
+                                <li >
+                                    <a href="/admin/accounts/person/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                badge
+                                            </span>
+                                        
+
+                                        <span>Сотрудники</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/accounts/department/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                groups
+                                            </span>
+                                        
+
+                                        <span>Подразделения</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/catalog/location/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                location_on
+                                            </span>
+                                        
+
+                                        <span>Локации</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/catalog/hoster/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                cloud
+                                            </span>
+                                        
+
+                                        <span>Хостинги</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/catalog/subnet/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                lan
+                                            </span>
+                                        
+
+                                        <span>Подсети</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/catalog/tag/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                tag
+                                            </span>
+                                        
+
+                                        <span>Теги</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                    </ol>
+                </div>
+            
+        
+            
+                
+
+                <div class="hidden mb-1.5 has-[ol]:has-[li]:block" >
+                    
+
+                    
+                        <h2 class="font-semibold flex flex-row group items-center mb-1 mx-3 py-1.5 px-3 select-none text-font-important-light text-sm dark:text-font-important-dark " >
+                            Безопасность
+
+                            
+
+
+
+
+                            
+                        </h2>
+                    
+
+                    <ol class="flex flex-col px-6" >
+                        
+                            
+                                <li >
+                                    <a href="/admin/accounts/user/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                person
+                                            </span>
+                                        
+
+                                        <span>Пользователи</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/auth/group/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                groups
+                                            </span>
+                                        
+
+                                        <span>Группы (роли)</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/core/allowednetwork/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                vpn_lock
+                                            </span>
+                                        
+
+                                        <span>IP-доступ</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/auditlog/auditlog/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                history
+                                            </span>
+                                        
+
+                                        <span>Журнал</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                    </ol>
+                </div>
+            
+        
+    </div>
+
+    
+
+
+
+
+
+    
+
+    <div class="border-t border-base-200 px-6 py-3 relative dark:border-base-800" x-data="{ openUserLinks: false }">
+    <nav class="absolute bg-white border border-base-200 flex flex-col leading-none py-1 rounded-default shadow-lg bottom-[73px] left-3 right-3 z-50 dark:bg-base-800 dark:border-base-700" x-cloak x-show="openUserLinks" x-transition x-on:click.outside="openUserLinks = false">
+        
+
+
+    <div class="@container border-b border-base-200 flex flex-row gap-1 mb-1 pb-1 px-2 dark:border-base-700">
+        <a class="cursor-pointer flex flex-row gap-2 grow px-2 py-1.5 rounded-default hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200 @max-[240px]:justify-center"
+           x-on:click="switchTheme('light')"
+           x-bind:class="adminTheme == 'light'  && 'text-primary-600 dark:text-primary-500 dark:hover:text-primary-500! hover:text-primary-600!'">
+            <span class="material-symbols-outlined">light_mode</span>
+            <span class="leading-none self-center @max-[240px]:hidden">Light</span>
+        </a>
+
+        <a class="cursor-pointer flex flex-row gap-2  grow leading-none -ms-1 px-2 py-1.5 rounded-default hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200 @max-[240px]:justify-center"
+           x-on:click="switchTheme('dark')"
+           x-bind:class="adminTheme == 'dark' && 'text-primary-600 dark:text-primary-500 dark:hover:text-primary-500! hover:text-primary-600!'">
+            <span class="material-symbols-outlined">dark_mode</span>
+            <span class="leading-none self-center @max-[240px]:hidden">Dark</span>
+        </a>
+
+        <a class="cursor-pointer flex flex-row gap-2 grow -me-1 px-2 py-1.5 rounded-default hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200 @max-[240px]:justify-center"
+           x-on:click="switchTheme('auto')"
+           x-bind:class="adminTheme == 'auto' && 'text-primary-600 dark:text-primary-500 dark:hover:text-primary-500! hover:text-primary-600!'">
+            <span class="material-symbols-outlined">computer</span>
+            <span class="leading-none self-center @max-[240px]:hidden">System</span>
+        </a>
+    </div>
+
+
+
+        
+
+
+
+
+
+
+
+
+        
+
+        
+
+
+    <a href="/" class="mx-1 px-3 py-2 rounded-default hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200">
+        Открыть сайт
+    </a>
+
+
+
+    
+        <a href="/admin/password_change/" class="mx-1 px-3 py-2 rounded-default hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200">
+            Изменить пароль
+        </a>
+    
+
+
+<div class="border-t border-base-200 mt-1 pt-1 dark:border-base-700">
+    <form id="logout-form" method="post" action="/admin/logout/" class="mx-1">
+        <input type="hidden" name="csrfmiddlewaretoken" value="vmjQwXfiZcPz6TU3zNtM0WGObRUussYv0efYqXnL4JzpyVQuQjcU2gEmOVQs72E2">
+
+        <button type="submit" class="bg-none flex cursor-pointer items-center px-3 py-1.5 text-start text-red-700 rounded-default w-full hover:bg-red-100 dark:hover:bg-red-500/20 dark:text-red-400 dark:hover:text-red-400">
+            Выйти <span class="ml-auto material-symbols-outlined text-red-700 dark:text-red-400 rtl:ml-0 rtl:mr-auto rtl:-scale-x-100">logout</span>
+        </button>
+    </form>
+</div>
+
+    </nav>
+
+    <div class="cursor-pointer flex flex-row gap-3 items-center min-h-[64px] -mx-6 -my-3 px-6 py-3 hover:bg-base-100 dark:hover:bg-base-800"
+         x-on:click="if (!$event.target.closest('a')) { openUserLinks = !openUserLinks }"
+         x-bind:class="{'bg-base-100 dark:bg-base-800': openUserLinks}">
+        
+    <div class="bg-base-200 bg-cover bg-no-repeat bg-center font-semibold flex items-center justify-center relative select-none text-important dark:bg-base-700 after:absolute after:inset-0 after:inset-ring after:inset-ring-base-800/10 dark:after:inset-ring-base-200/10
+                
+                    h-[38px] min-w-[38px] w-[38px]
+                
+                rounded-default after:rounded-default"
+         >
+        
+            A
+        
+
+        
+    </div>
+
+
+
+        <div class="flex flex-col select-none min-w-0">
+            <div class="font-semibold text-important tracking-tight truncate">
+                admin
+            </div>
+
+            
+        </div>
+
+        <span class="material-symbols-outlined ml-auto select-none text-font-default-light dark:text-font-default-dark rtl:ml-0 rtl:mr-auto">
+            unfold_more
+        </span>
+    </div>
+</div>
+
+</nav>
+
+                
+
+                <div class="absolute bottom-0 cursor-col-resize flex group items-center justify-center end-[-3px] top-0 resize w-[7px]" x-on:mousedown="resizing = true">
+                    <div class="h-full w-[3px] transition-colors group-hover:bg-base-300 group-hover:dark:bg-base-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            
+        
+
+        <div id="main" class="bg-white flex flex-col grow min-w-0 dark:bg-base-900  ">
+            
+                
+                    
+
+<div class="bg-white border-b border-base-200 mb-4 px-4 z-40 dark:bg-base-900 dark:border-base-800 dark:text-font-default-dark ">
+    <div class="container flex items-center h-16 mx-auto py-4 ">
+        <div id="header-inner" class="flex items-center relative w-full">
+            <div class="flex items-center w-full">
+                
+                    
+                        
+                            
+
+<div class="flex flex-row grow font-semibold items-center min-w-0 me-3">
+    
+        <span class="cursor-pointer flex flex-row items-center">
+            <span class="material-symbols-outlined rtl:-scale-x-100" x-on:click="sidebarToggle()">
+                dock_to_right
+            </span>
+        </span>
+
+        <span class="block bg-base-200 h-5 mx-3 w-px dark:bg-base-700"></span>
+    
+
+    
+        
+
+
+
+    
+
+    <h1 class="overflow-hidden leading-5 text-important flex items-center whitespace-nowrap xl:text-base">
+        <a href="/admin/inventory/" class="align-middle inline-block leading-5 min-w-0 truncate tracking-tight">
+        Оборудование
+        </a ><span class="material-symbols-outlined inline-block align-middle leading-5 mx-2 text-base-400 dark:text-base-500 rtl:-scale-x-100">chevron_right</span><a href="/admin/inventory/equipment/" class="align-middle inline-block leading-5 min-w-0 truncate tracking-tight">
+        Оборудование
+        </a >
+
+
+        
+    </h1>
+</div>
+
+                        
+
+                        
+                            
+
+
+    <div class="flex flex-row gap-3 items-center ml-auto">
+        
+
+        
+
+
+
+
+        
+    </div>
+
+
+                        
+                    
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+                
+            
+
+            
+                
+            
+
+            <div class="@container px-4 pb-4 grow">
+                <div id="content" class="container mx-auto colM ">
+                    
+                        
+
+                    
+
+                    
+    
+        
+
+
+    <form action="/admin/inventory/equipment/process_import/" method="post">
+        <input type="hidden" name="csrfmiddlewaretoken" value="vmjQwXfiZcPz6TU3zNtM0WGObRUussYv0efYqXnL4JzpyVQuQjcU2gEmOVQs72E2">
+
+        <input type="hidden" name="import_file_name" value="C:\Users\SHIROB~1\AppData\Local\Temp\tmp71h2a6el" id="id_import_file_name"><input type="hidden" name="original_file_name" value="test_import.xlsx" id="id_original_file_name"><input type="hidden" name="format" value="1" id="id_format"><input type="hidden" name="resource" id="id_resource">
+
+        
+
+        <div class="mb-3 px-3 py-2.5 leading-[18px] rounded-default bg-primary-100 text-primary-700 dark:bg-primary-500/20 dark:text-primary-400 ">
+    
+            <div class="flex flex-row gap-1">
+                <p class="grow">
+                    Ниже показано то, что будет импортировано. Нажмите 'Подтвердить импорт', если Вас устраивает результат
+                </p>
+
+                <button  type="submit"     
+
+class="font-medium inline-flex group items-center gap-1 relative rounded-default justify-center whitespace-nowrap cursor-pointer
+
+    px-2 py-0.5
+
+
+    border border-base-200 bg-primary-600 border-transparent text-white hover:bg-primary-600/80
+
+ ml-auto -mr-1.5 -my-1" 
+ >
+
+
+
+                    Подтвердить импорт
+                
+</button>
+
+            </div>
+        
+</div>
+
+    </form>
+
+
+    
+
+    
+        
+            
+
+
+    <div class="border border-base-200 mb-3 overflow-auto scrollbar-default w-full rounded-default shadow-xs dark:border-base-800">
+        <table class="import-preview-table border-spacing-none border-separate w-full">
+            <thead class="text-important whitespace-nowrap">
+                <tr class="*:font-semibold *:px-3 *:py-2 *:text-left">
+                    <th></th>
+
+                    
+                        <th>
+                            Тип
+                        </th>
+                    
+                        <th>
+                            Название
+                        </th>
+                    
+                        <th>
+                            Производитель
+                        </th>
+                    
+                        <th>
+                            Модель
+                        </th>
+                    
+                        <th>
+                            Серийный номер
+                        </th>
+                    
+                        <th>
+                            Инвентарный номер
+                        </th>
+                    
+                        <th>
+                            Статус
+                        </th>
+                    
+                        <th>
+                            Локация
+                        </th>
+                    
+                        <th>
+                            На ком записано
+                        </th>
+                    
+                        <th>
+                            Подразделение
+                        </th>
+                    
+                        <th>
+                            Дата покупки
+                        </th>
+                    
+                        <th>
+                            Гарантия до
+                        </th>
+                    
+                        <th>
+                            Поставщик
+                        </th>
+                    
+                        <th>
+                            Стоимость
+                        </th>
+                    
+                        <th>
+                            Сетевое имя
+                        </th>
+                    
+                        <th>
+                            Теги
+                        </th>
+                    
+                        <th>
+                            Примечания
+                        </th>
+                    
+                </tr>
+            </thead>
+
+            <tbody>
+                
+                    <tr class="data-row new  *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-left *:dark:border-base-800">
+                        <td class="h-[45px]">
+                            
+                                
+                                <span class="inline-block font-semibold rounded-default text-[11px] uppercase whitespace-nowrap
+
+    h-6 leading-6 px-2
+
+
+    bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400
+ "  title="Добавлено">
+
+Добавлено
+</span>
+
+                            
+                        </td>
+
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">Ноутбук</ins>
+                            </td>
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">Test Import</ins>
+                            </td>
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">Dell</ins>
+                            </td>
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">XPS 13</ins>
+                            </td>
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">SN-TEST-001</ins>
+                            </td>
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">INV-TEST-01</ins>
+                            </td>
+                        
+                            <td>
+                                <span>В эксплуатации</span>
+                            </td>
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">Офис · 2 · 210</ins>
+                            </td>
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">Петров Пётр Петрович</ins>
+                            </td>
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">ИТ-отдел</ins>
+                            </td>
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">2025-01-01</ins>
+                            </td>
+                        
+                            <td>
+                                <ins style="background:#e6ffe6;">2028-01-01</ins>
+                            </td>
+                        
+                            <td>
+                                
+                            </td>
+                        
+                            <td>
+                                
+                            </td>
+                        
+                            <td>
+                                
+                            </td>
+                        
+                            <td>
+                                
+                            </td>
+                        
+                            <td>
+                                
+                            </td>
+                        
+                    </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+
+        
+    
+
+
+                    
+                </div>
+            </div>
+
+            
+        </div>
+    </div>
+
+
+        <div id="modal-overlay" class="backdrop-blur-xs bg-base-900/20 bottom-0 fixed left-0 mr-1 right-0 top-0 z-60 dark:bg-base-900/80"
+     x-cloak
+     x-transition.opacity.duration.25ms
+     x-transition:leave.duration.0ms
+     x-show="openModal || shortcutsOpen || filterModalOpen || openCommandResults"
+     x-on:keydown.escape.window="openModal = shortcutsOpen = filterModalOpen = openCommandResults = false">
+</div>
+
+<div class="flex flex-col fixed inset-0 p-4 lg:p-32 z-[1000]"
+     x-cloak
+     x-show="openModal"
+     x-transition:enter
+     x-trap.noautofocus.noscroll="openModal"
+     x-on:keydown.escape.window="openModal = false">
+    <div id="modal-content" class="bg-white dark:bg-base-800 flex flex-col max-w-2xl min-h-0 mx-auto overflow-hidden rounded-default shadow-lg w-full" x-bind:class="modalContentClasses" x-on:click.outside="openModal = false"></div>
+</div>
+
+
+        
+
+
+    <div class="flex flex-col fixed inset-0 p-4 lg:p-32 z-[1000]" x-data="searchCommand()" x-show="openCommandResults" x-transition x-transition:leave.duration.0ms x-cloak x-on:opencommand.window="handleOpen()" x-on:keydown.window="handleShortcut($event)" x-trap.noautofocus.noscroll="openCommandResults">
+        <div class="bg-base-50 dark:bg-base-800 flex flex-col max-w-3xl min-h-0 mx-auto overflow-hidden rounded-default shadow-lg w-full" x-on:click.outside="handleOutsideClick()">
+            <div class="flex flex-row items-center px-4 w-full">
+                <button type="submit" id="command-submit" class="group flex items-center focus:outline-hidden">
+                    <span class="block material-symbols-outlined text-xl text-base-400 dark:text-base-500 group-[.htmx-request]:hidden">
+                        search
+                    </span>
+
+                    <span class="hidden material-symbols-outlined text-xl text-base-400 dark:text-base-500 group-[.htmx-request]:block animate-spin">
+                        progress_activity
+                    </span>
+                </button>
+
+                <input
+                    autocomplete="off"
+                    type="search"
+                    placeholder="Type to search"
+                    class="[&::-webkit-search-cancel-button]:hidden font-medium grow px-2 py-4 placeholder-text-subtle text-important focus:outline-hidden"
+                    name="s"
+                    id="search-input-command"
+                    x-ref="searchInputCommand"
+                    hx-indicator="#command-submit"
+                    x-on:keydown.escape.prevent="handleClear()"
+                    x-on:keydown.arrow-down.prevent="nextItem()"
+                    x-on:keydown.arrow-up.prevent="prevItem()"
+                    x-on:keydown.meta.enter.prevent="selectItem(false, true)"
+                    x-on:keydown.ctrl.enter.prevent="selectItem(false, true)"
+                    x-on:keydown.meta.k.prevent="handleOpen()"
+                    x-on:keydown.ctrl.k.prevent="handleOpen()"
+                    x-on:keydown.enter.prevent="if (!$event.metaKey && !$event.ctrlKey) selectItem(false, false)"
+                    hx-get="/admin/search/"
+                    hx-trigger="input changed delay:500ms"
+                    hx-select="#command-results-list"
+                    hx-select-oob="#command-results-note"
+                    hx-target="#command-results">
+
+                <span class="material-symbols-outlined text-icon-action" x-on:click="handleClear()">
+                    close
+                </span>
+            </div>
+
+            <div class="bg-white border border-b-0 border-base-200 flex flex-col grow -mx-px min-h-0 rounded-default dark:border-base-700 dark:bg-white/[.04]">
+                <div class="grow h-full overflow-y-auto scrollbar-default" x-on:htmx:after:swap.document="handleContentLoaded($event)">
+                    <div id="command-results"></div>
+
+                    
+                </div>
+
+                
+
+<div class="border-base-200 flex flex-row gap-3 h-[52px] min-h-[52px] items-center px-4 py-2.5 text-subtle text-xs dark:border-base-700" x-bind:class="{'border-t': items !== undefined && items.length > 0}">
+    <div class="flex flex-row gap-2 items-center">
+        <div>
+            Navigate
+        </div>
+
+        <div class="flex flex-row gap-1 items-center">
+            <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            arrow_downward_alt
+        </span>
+    
+
+    
+</kbd>
+
+            <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            arrow_upward_alt
+        </span>
+    
+
+    
+</kbd>
+
+        </div>
+    </div>
+
+    <div class="flex flex-row gap-2 items-center">
+        <div>
+            Select
+        </div>
+
+        <div class="flex flex-row gap-1 items-center">
+            <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_return
+        </span>
+    
+
+    
+</kbd>
+
+        </div>
+    </div>
+
+    <div class="flex flex-row gap-2 items-center">
+        <div>
+            Очистить
+        </div>
+
+        <div class="flex flex-row gap-1 items-center">
+            <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            esc
+        </span>
+    
+</kbd>
+
+        </div>
+    </div>
+
+    <div id="command-results-note" class="ml-auto"></div>
+</div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+        
+
+
+    <div class="flex flex-col fixed inset-0 p-4 lg:p-32 z-[1000]" x-show="shortcutsOpen" x-transition x-transition:leave.duration.0ms x-cloak x-trap.noautofocus.noscroll="shortcutsOpen" x-on:keydown.escape.window="shortcutsOpen = false">
+        <div class="bg-white dark:bg-base-800 flex flex-col max-w-3xl min-h-0 mx-auto overflow-hidden rounded-default shadow-lg w-full" x-on:click.outside="shortcutsOpen = false">
+            <div class="border-b border-base-200 flex flex-col gap-2 px-4 py-3 dark:border-base-700">
+                <h1 class="font-semibold text-base text-important tracking-tight">
+                    Available shortcuts
+                </h1>
+            </div>
+
+            <div class="flex flex-col gap-4 p-4 overflow-y-auto scrollbar-default">
+                <div>
+                    <h2 class="font-semibold mb-2 text-important">
+                        Global shortcuts
+                    </h2>
+
+                    <ul class="border border-base-200 rounded-default shadow-xs dark:border-base-700 *:border-b *:border-base-200 *:last:border-b-0 *:flex *:flex-row *:justify-between *:items-center *:gap-2 *:px-3 *:py-2 *:last:border-b-0 dark:*:border-base-700">
+                        <li>
+                            <span>Open command tool</span>
+
+                            <span>
+                                
+                                    <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_control_key
+        </span>
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            k
+        </span>
+    
+</kbd>
+
+                                
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>Open shortcuts list</span>
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            shift
+        </span>
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            ?
+        </span>
+    
+</kbd>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>Toggle sidebar</span>
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            [
+        </span>
+    
+</kbd>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>Toggle dark/light mode</span>
+                            <span>
+                                
+                                    <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_control_key
+        </span>
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            e
+        </span>
+    
+</kbd>
+
+                                
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="font-semibold mb-2 text-important">
+                        Changelist shortcuts
+                    </h2>
+
+                    <ul class="border border-base-200 rounded-default shadow-xs dark:border-base-700 *:border-b *:border-base-200 *:last:border-b-0 *:flex *:flex-row *:justify-between *:items-center *:gap-2 *:px-3 *:py-2 *:last:border-b-0 dark:*:border-base-700">
+                        <li>
+                            <span>Toggle filter</span>
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            f
+        </span>
+    
+</kbd>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>Create new record</span>
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            c
+        </span>
+    
+</kbd>
+
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="font-semibold mb-2 text-important">
+                        Command tool shortcuts
+                    </h2>
+
+                    <ul class="border border-base-200 rounded-default shadow-xs dark:border-base-700 *:border-b *:border-base-200 *:last:border-b-0 *:flex *:flex-row *:justify-between *:items-center *:gap-2 *:px-3 *:py-2 *:last:border-b-0 dark:*:border-base-700">
+                        <li>
+                            <span>
+                                Navigate
+                            </span>
+
+                            <span class="flex flex-row items-center gap-2">
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            arrow_downward_alt
+        </span>
+    
+
+    
+</kbd>
+
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            arrow_upward_alt
+        </span>
+    
+
+    
+</kbd>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>
+                                Open selection
+                            </span>
+
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_return
+        </span>
+    
+
+    
+</kbd>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>
+                                Open selection in new tab
+                            </span>
+
+                            <span>
+                                
+                                    <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_control_keykeyboard_return
+        </span>
+    
+
+    
+</kbd>
+
+                                
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>
+                                Очистить
+                            </span>
+
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            esc
+        </span>
+    
+</kbd>
+
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    </body>
+</html>

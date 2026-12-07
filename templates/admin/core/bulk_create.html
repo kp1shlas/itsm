@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}Массовое создание | ITAM{% endblock %}
+
+{% block content %}
+<h1>Массовое создание</h1>
+<p class="help">Создаёт несколько копий выбранной записи с автоматической нумерацией имени.</p>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="submit-row">
+    <input type="submit" value="Создать" class="default">
+    <a href="../" class="button cancel-link">Отмена</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}Массовое изменение | ITAM{% endblock %}
+
+{% block content %}
+<h1>Массовое изменение</h1>
+<p class="help">Заполните только те поля, которые нужно изменить у выбранных записей. Пустые поля останутся без изменений.</p>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="submit-row">
+    <input type="submit" value="Применить" class="default">
+    <a href="../" class="button cancel-link">Отмена</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Доступ запрещён</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .card { max-width: 560px; padding: 40px; background: #1e293b; border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    h1 { margin: 0 0 12px; font-size: 24px; }
+    p { line-height: 1.6; color: #cbd5e1; }
+    code { background: #334155; padding: 2px 8px; border-radius: 6px; }
+    .hint { margin-top: 20px; font-size: 14px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Доступ с этого адреса запрещён</h1>
+    <p>Ваш IP-адрес <code>{{ client_ip }}</code> отсутствует в списке разрешённых сетей.</p>
+    <p>Обратитесь к администратору системы, чтобы добавить вашу сеть в разделе «Безопасность → IP-доступ».</p>
+    <p class="hint">Событие отказа записано в журнал безопасности.</p>
+  </div>
+</body>
+</html>
